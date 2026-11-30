@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.9 - 2026-11-30
+
+- Fix Gateway node colors in the Node-RED flow library catalog.
+
 ## 1.0.8 - 2026-11-27
 
 - Read queued tasks from Redis Streams in batches up to free executor capacity, reducing round trips while preserving normal/bulk fairness.

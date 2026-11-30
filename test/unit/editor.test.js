@@ -32,7 +32,6 @@ test('each registered runtime node has a Node-RED editor definition, template, a
     assert.match(editor, new RegExp(`RED\.nodes\.registerType\\("${type}"`));
   }
   assert.match(editor, /credentials:\s*\{ token:\s*\{ type: "password" \}/);
-  assert.match(editor, /const color = "#A9DCD6"/);
   assert.deepEqual([...editor.matchAll(/paletteLabel:\s*"([^"]+)"/g)].map((match) => match[1]), [
     'Gateway Server', 'Gateway Account', 'Gateway Client', 'Gateway API', 'Gateway Call', 'Gateway Event Out',
     'Async Result In', 'HTTP Adapter', 'Worker Request In', 'Worker Result Out', 'Gateway Metrics'
@@ -55,6 +54,12 @@ test('each registered runtime node has a Node-RED editor definition, template, a
   }
   assert.match(editor, /data-template-name="redkern-gateway-call"[\s\S]*?node-input-client/);
   assert.match(editor, /data-template-name="redkern-gateway-account"[\s\S]*?node-config-input-server/);
+});
+
+test('all node colors are inline literals for the Node-RED flow library', () => {
+  for (const type of definitions) {
+    assert.match(editor, new RegExp(`RED\\.nodes\\.registerType\\("${type}",\\s*\\{\\s*category:\\s*(?:"config"|category),\\s*color:\\s*"#A9DCD6"`));
+  }
 });
 
 test('packaged example is valid JSON and all palette node types exist', () => {

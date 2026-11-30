@@ -2,7 +2,6 @@
 (function () {
     "use strict";
     const category = "redkern gateway";
-    const color = "#A9DCD6";
     const tabLabels = { general: "General", reliability: "Reliability", advanced: "Advanced" };
     function label(value, fallback) { return value || fallback; }
     function setupTabs(prefix) {
@@ -17,7 +16,7 @@
     }
 
     RED.nodes.registerType("redkern-gateway-server-config", {
-        category: "config", color: color, paletteLabel: "Gateway Server", defaults: {
+        category: "config", color: "#A9DCD6", paletteLabel: "Gateway Server", defaults: {
             name: { value: "" }, host: { value: "", required: true }, port: { value: "", required: true },
             maxPayload: { value: 1048576 }, maxConnections: { value: 500 }, maxUnauthenticatedConnections: { value: 50 },
             helloTimeoutMs: { value: 5000 }, maxInFlightPerConnection: { value: 1000 }, maxResultBytes: { value: 262144 },
@@ -39,21 +38,21 @@
         oneditprepare: function () { setupTabs("gateway-server"); }
     });
     RED.nodes.registerType("redkern-gateway-account", {
-        category: "config", color: color, paletteLabel: "Gateway Account", defaults: {
+        category: "config", color: "#A9DCD6", paletteLabel: "Gateway Account", defaults: {
             name: { value: "" }, server: { value: "", type: "redkern-gateway-server-config", required: true },
             accountName: { value: "", required: true }, operationPrefixes: { value: "", required: true }
         }, credentials: { token: { type: "password" }, nextToken: { type: "password" } },
         label: function () { return label(this.name, this.accountName || "Gateway Account"); }
     });
     RED.nodes.registerType("redkern-gateway-client-config", {
-        category: "config", color: color, paletteLabel: "Gateway Client", defaults: {
+        category: "config", color: "#A9DCD6", paletteLabel: "Gateway Client", defaults: {
             name: { value: "" }, url: { value: "", required: true }, podId: { value: "", required: true },
             connectTimeoutMs: { value: 10000 }, deliveryMarginMs: { value: 2000 }
         }, credentials: { token: { type: "password" } },
         label: function () { return label(this.name, this.podId || "Gateway Client"); }
     });
     RED.nodes.registerType("redkern-gateway-api-config", {
-        category: "config", color: color, paletteLabel: "Gateway API", defaults: {
+        category: "config", color: "#A9DCD6", paletteLabel: "Gateway API", defaults: {
             name: { value: "" }, apiName: { value: "" }, url: { value: "", required: true }, method: { value: "GET" },
             tokenHeader: { value: "Authorization" }, timeoutMs: { value: 30000 }, maxResponseBytes: { value: 262144 },
             rate: { value: 0 }, burst: { value: 1 }
@@ -61,7 +60,7 @@
         label: function () { return label(this.name, this.url || "Gateway API"); }
     });
     RED.nodes.registerType("redkern-gateway-call", {
-        category: category, color: color, icon: "redkern-gateway-call.svg", inputs: 1, outputs: 2,
+        category: category, color: "#A9DCD6", icon: "redkern-gateway-call.svg", inputs: 1, outputs: 2,
         paletteLabel: "Gateway Call",
         inputLabels: "Request",
         outputLabels: ["Result", "Error"],
@@ -72,7 +71,7 @@
         }, label: function () { return label(this.name, this.operation || "Gateway Call"); }, oneditprepare: function () { setupTabs("gateway-call"); }
     });
     RED.nodes.registerType("redkern-gateway-out", {
-        category: category, color: color, icon: "redkern-gateway-out.svg", inputs: 1, outputs: 0,
+        category: category, color: "#A9DCD6", icon: "redkern-gateway-out.svg", inputs: 1, outputs: 0,
         paletteLabel: "Gateway Event Out",
         inputLabels: "Request",
         defaults: {
@@ -81,7 +80,7 @@
         }, label: function () { return label(this.name, this.operation || "Gateway Event Out"); }
     });
     RED.nodes.registerType("redkern-gateway-in", {
-        category: category, color: color, icon: "redkern-gateway-in.svg", inputs: 0, outputs: 1,
+        category: category, color: "#A9DCD6", icon: "redkern-gateway-in.svg", inputs: 0, outputs: 1,
         paletteLabel: "Async Result In",
         outputLabels: ["Result"],
         defaults: {
@@ -90,7 +89,7 @@
         }, label: function () { return label(this.name, this.operation || "Async Result In"); }
     });
     RED.nodes.registerType("redkern-gateway-adapter", {
-        category: category, color: color, icon: "redkern-gateway-adapter.svg", inputs: 0, outputs: 0,
+        category: category, color: "#A9DCD6", icon: "redkern-gateway-adapter.svg", inputs: 0, outputs: 0,
         paletteLabel: "HTTP Adapter",
         defaults: {
             name: { value: "" }, server: { value: "", type: "redkern-gateway-server-config", required: true },
@@ -101,7 +100,7 @@
         }, label: function () { return label(this.name, this.operation || "HTTP Adapter"); }
     });
     RED.nodes.registerType("redkern-gateway-worker-in", {
-        category: category, color: color, icon: "redkern-gateway-worker-in.svg", inputs: 0, outputs: 1,
+        category: category, color: "#A9DCD6", icon: "redkern-gateway-worker-in.svg", inputs: 0, outputs: 1,
         paletteLabel: "Worker Request In",
         outputLabels: ["Request"],
         defaults: {
@@ -111,7 +110,7 @@
         }, label: function () { return label(this.name, this.operation || "Worker Request In"); }
     });
     RED.nodes.registerType("redkern-gateway-worker-out", {
-        category: category, color: color, icon: "redkern-gateway-worker-out.svg", inputs: 1, outputs: 0,
+        category: category, color: "#A9DCD6", icon: "redkern-gateway-worker-out.svg", inputs: 1, outputs: 0,
         paletteLabel: "Worker Result Out",
         inputLabels: "Result",
         defaults: {
@@ -120,7 +119,7 @@
         }, label: function () { return label(this.name, this.operation || "Worker Result Out"); }
     });
     RED.nodes.registerType("redkern-gateway-metrics", {
-        category: category, color: color, icon: "redkern-gateway-metrics.svg", inputs: 0, outputs: 1,
+        category: category, color: "#A9DCD6", icon: "redkern-gateway-metrics.svg", inputs: 0, outputs: 1,
         paletteLabel: "Gateway Metrics",
         outputLabels: ["Metrics"],
         defaults: {
